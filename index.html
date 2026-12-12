@@ -1,0 +1,938 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MY SPACE — Your Web Space</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #0b0b0d;
+    --sidebar: #111114;
+    --surface: #19191e;
+    --surface2: #222228;
+    --text: #f5f5f7;
+    --muted: #898992;
+    --border: #292930;
+    --accent: #8b5cf6;
+}
+
+body.light {
+    --bg: #f5f5f7;
+    --sidebar: #ffffff;
+    --surface: #eeeeF2;
+    --surface2: #e5e5eb;
+    --text: #17171b;
+    --muted: #777780;
+    --border: #dedee5;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    height: 100vh;
+    overflow: hidden;
+    transition: .25s;
+}
+
+.app {
+    display: flex;
+    width: 100%;
+    height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 280px;
+    min-width: 280px;
+    background: var(--sidebar);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    padding: 20px 14px;
+    transition: .25s;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 5px 8px 25px;
+}
+
+.brand-icon {
+    width: 37px;
+    height: 37px;
+    border-radius: 12px;
+    background: linear-gradient(135deg,#a78bfa,#6d28d9);
+    display: grid;
+    place-items: center;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.brand h2 {
+    font-size: 19px;
+    letter-spacing: 1px;
+}
+
+.brand span {
+    color: var(--muted);
+    font-size: 10px;
+    display: block;
+    margin-top: 3px;
+}
+
+.new-btn {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    text-align: left;
+    font-size: 14px;
+    transition: .2s;
+}
+
+.new-btn:hover {
+    background: var(--surface2);
+    border-color: var(--accent);
+}
+
+.section-title {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin: 27px 9px 12px;
+}
+
+.site-list {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.site-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 10px;
+    border-radius: 9px;
+    cursor: pointer;
+    margin-bottom: 4px;
+    transition: .2s;
+    position: relative;
+}
+
+.site-item:hover,
+.site-item.active {
+    background: var(--surface2);
+}
+
+.site-icon {
+    width: 25px;
+    height: 25px;
+    border-radius: 7px;
+    object-fit: contain;
+    background: white;
+    padding: 3px;
+}
+
+.site-info {
+    min-width: 0;
+    flex: 1;
+}
+
+.site-name {
+    font-size: 13px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.site-url {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.delete-site {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 17px;
+    opacity: 0;
+}
+
+.site-item:hover .delete-site {
+    opacity: 1;
+}
+
+.delete-site:hover {
+    color: #ff5555;
+}
+
+.empty-list {
+    color: var(--muted);
+    font-size: 12px;
+    padding: 12px 9px;
+    line-height: 1.7;
+}
+
+.sidebar-bottom {
+    border-top: 1px solid var(--border);
+    padding-top: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.avatar {
+    width: 33px;
+    height: 33px;
+    background: var(--surface2);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+}
+
+.profile p {
+    font-size: 12px;
+}
+
+.profile small {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.theme-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    width: 35px;
+    height: 35px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+/* MAIN */
+
+.main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.topbar {
+    height: 65px;
+    min-height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 25px;
+    border-bottom: 1px solid var(--border);
+}
+
+.page-title {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.status {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.workspace {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.welcome {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 25px;
+}
+
+.welcome-logo {
+    width: 75px;
+    height: 75px;
+    border-radius: 24px;
+    display: grid;
+    place-items: center;
+    font-size: 35px;
+    background: linear-gradient(135deg,#a78bfa,#6d28d9);
+    box-shadow: 0 10px 50px #8b5cf633;
+    margin-bottom: 25px;
+}
+
+.welcome h1 {
+    font-size: clamp(25px,4vw,38px);
+    margin-bottom: 12px;
+}
+
+.welcome p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+    max-width: 430px;
+}
+
+.hint {
+    margin-top: 28px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.hint span {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 13px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* BROWSER AREA */
+
+.browser {
+    display: none;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.browser-bar {
+    min-height: 48px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 18px;
+    gap: 10px;
+}
+
+.current-site {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 13px;
+    min-width: 0;
+}
+
+.current-site img {
+    width: 20px;
+    height: 20px;
+    background: white;
+    border-radius: 5px;
+}
+
+.browser-actions {
+    display: flex;
+    gap: 7px;
+}
+
+.browser-actions button {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 7px 10px;
+    cursor: pointer;
+    font-size: 11px;
+}
+
+.browser-actions button:hover {
+    border-color: var(--accent);
+}
+
+iframe {
+    width: 100%;
+    height: 100%;
+    flex: 1;
+    border: none;
+    background: white;
+}
+
+.frame-message {
+    padding: 9px 15px;
+    font-size: 11px;
+    color: var(--muted);
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+}
+
+/* INPUT */
+
+.input-area {
+    padding: 15px 20px 22px;
+    display: flex;
+    justify-content: center;
+}
+
+.input-box {
+    width: 100%;
+    max-width: 750px;
+    min-height: 59px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    padding: 8px 9px 8px 19px;
+    gap: 10px;
+    transition: .2s;
+}
+
+.input-box:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px #8b5cf61a;
+}
+
+.input-box input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--text);
+    font-size: 14px;
+}
+
+.input-box input::placeholder {
+    color: var(--muted);
+}
+
+.go-btn {
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 12px;
+    background: var(--accent);
+    color: white;
+    cursor: pointer;
+    font-size: 20px;
+    transition: .2s;
+}
+
+.go-btn:hover {
+    background: #7541dc;
+    transform: translateY(-1px);
+}
+
+.toast {
+    position: fixed;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%) translateY(15px);
+    padding: 12px 18px;
+    background: #25252c;
+    color: white;
+    border-radius: 10px;
+    font-size: 12px;
+    opacity: 0;
+    pointer-events: none;
+    transition: .25s;
+    z-index: 10;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+@media(max-width:700px) {
+    .sidebar {
+        width: 75px;
+        min-width: 75px;
+        padding: 15px 8px;
+    }
+
+    .brand {
+        justify-content: center;
+        padding: 5px 0 22px;
+    }
+
+    .brand-text,
+    .new-text,
+    .section-title,
+    .site-info,
+    .delete-site,
+    .profile-info {
+        display: none;
+    }
+
+    .new-btn {
+        text-align: center;
+        padding: 13px 5px;
+        font-size: 20px;
+    }
+
+    .site-item {
+        justify-content: center;
+        padding: 10px 5px;
+    }
+
+    .site-icon {
+        width: 30px;
+        height: 30px;
+    }
+
+    .sidebar-bottom {
+        justify-content: center;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .profile {
+        justify-content: center;
+    }
+
+    .topbar {
+        padding: 0 13px;
+    }
+
+    .input-area {
+        padding: 12px;
+    }
+
+    .browser-bar {
+        padding: 0 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">M</div>
+            <div class="brand-text">
+                <h2>MY SPACE</h2>
+                <span>YOUR PERSONAL WEB</span>
+            </div>
+        </div>
+
+        <button class="new-btn" onclick="newWorkspace()">
+            <span>＋</span>
+            <span class="new-text"> Yangi sahifa</span>
+        </button>
+
+        <div class="section-title">SAQLANGAN SAYTLAR</div>
+
+        <div class="site-list" id="siteList">
+            <div class="empty-list" id="emptyList">
+                Hozircha saytlar yo‘q.<br>
+                Birinchi saytingizni oching.
+            </div>
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="profile">
+                <div class="avatar">👤</div>
+                <div class="profile-info">
+                    <p>My Account</p>
+                    <small>Personal space</small>
+                </div>
+            </div>
+
+            <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="Kun/tun rejimi">
+                ☀
+            </button>
+        </div>
+
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div class="page-title" id="pageTitle">Yangi sahifa</div>
+            <div class="status">● Shaxsiy ish maydoni</div>
+        </header>
+
+        <section class="workspace">
+
+            <div class="welcome" id="welcome">
+                <div class="welcome-logo">M</div>
+                <h1>O‘z web makoningizga xush kelibsiz</h1>
+                <p>
+                    Istalgan sayt manzilini yozing va uni shu yerda saqlab qo‘ying.
+                    Barcha saytlaringiz chap panelda turadi.
+                </p>
+
+                <div class="hint">
+                    <span>🌐 Saytlarni ochish</span>
+                    <span>📌 Saqlab qolish</span>
+                    <span>⚡ Tezkor kirish</span>
+                </div>
+            </div>
+
+            <div class="browser" id="browser">
+
+                <div class="browser-bar">
+                    <div class="current-site">
+                        <img id="currentIcon" src="" alt="">
+                        <span id="currentName">Sayt</span>
+                    </div>
+
+                    <div class="browser-actions">
+                        <button onclick="openExternal()">↗ Yangi oynada ochish</button>
+                        <button onclick="closeSite()">✕ Yopish</button>
+                    </div>
+                </div>
+
+                <iframe id="siteFrame" src="about:blank"></iframe>
+
+                <div class="frame-message">
+                    Ayrim saytlar xavfsizlik sababli ichki oynada ochilmaydi.
+                    Bunday holatda “Yangi oynada ochish” tugmasidan foydalaning.
+                </div>
+
+            </div>
+
+        </section>
+
+        <div class="input-area">
+            <form class="input-box" id="siteForm">
+                <input
+                    type="text"
+                    id="siteInput"
+                    placeholder="Yozing... masalan youtube.com"
+                    autocomplete="off"
+                >
+                <button class="go-btn" type="submit" title="Saytni ochish">↑</button>
+            </form>
+        </div>
+
+    </main>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const siteInput = document.getElementById("siteInput");
+const siteList = document.getElementById("siteList");
+const welcome = document.getElementById("welcome");
+const browser = document.getElementById("browser");
+const siteFrame = document.getElementById("siteFrame");
+
+let sites = [];
+let currentUrl = "";
+let currentId = null;
+
+const knownSites = {
+    "youtube.com": "YouTube",
+    "www.youtube.com": "YouTube",
+    "google.com": "Google",
+    "www.google.com": "Google",
+    "chatgpt.com": "ChatGPT",
+    "www.chatgpt.com": "ChatGPT",
+    "openai.com": "OpenAI",
+    "github.com": "GitHub",
+    "www.github.com": "GitHub",
+    "instagram.com": "Instagram",
+    "www.instagram.com": "Instagram",
+    "facebook.com": "Facebook",
+    "www.facebook.com": "Facebook",
+    "tiktok.com": "TikTok",
+    "www.tiktok.com": "TikTok",
+    "netlify.com": "Netlify",
+    "www.netlify.com": "Netlify",
+    "wikipedia.org": "Wikipedia",
+    "www.wikipedia.org": "Wikipedia"
+};
+
+function normalizeUrl(value) {
+    let url = value.trim();
+
+    if (!url) return null;
+
+    if (!/^https?:\/\//i.test(url)) {
+        url = "https://" + url;
+    }
+
+    try {
+        const parsed = new URL(url);
+
+        if (!parsed.hostname.includes(".")) {
+            return null;
+        }
+
+        return parsed.href;
+    } catch {
+        return null;
+    }
+}
+
+function getSiteName(url) {
+    const host = new URL(url).hostname.toLowerCase();
+
+    if (knownSites[host]) {
+        return knownSites[host];
+    }
+
+    return host.replace(/^www\./, "").split(".")[0]
+        .replace(/[-_]/g, " ")
+        .replace(/\b\w/g, letter => letter.toUpperCase());
+}
+
+function getFavicon(url) {
+    const host = new URL(url).hostname;
+    return "https://www.google.com/s2/favicons?domain=" +
+        encodeURIComponent(host) + "&sz=64";
+}
+
+function saveSites() {
+    localStorage.setItem("mySpaceSites", JSON.stringify(sites));
+}
+
+function renderSites() {
+    siteList.innerHTML = "";
+
+    if (sites.length === 0) {
+        siteList.innerHTML = `
+            <div class="empty-list">
+                Hozircha saytlar yo‘q.<br>
+                Birinchi saytingizni oching.
+            </div>
+        `;
+        return;
+    }
+
+    sites.forEach(site => {
+        const item = document.createElement("div");
+        item.className = "site-item" +
+            (site.id === currentId ? " active" : "");
+
+        const img = document.createElement("img");
+        img.className = "site-icon";
+        img.src = site.icon;
+        img.alt = "";
+        img.onerror = () => {
+            img.src = "https://www.google.com/favicon.ico";
+        };
+
+        const info = document.createElement("div");
+        info.className = "site-info";
+
+        const name = document.createElement("div");
+        name.className = "site-name";
+        name.textContent = site.name;
+
+        const url = document.createElement("div");
+        url.className = "site-url";
+        url.textContent = new URL(site.url).hostname;
+
+        info.append(name, url);
+
+        const del = document.createElement("button");
+        del.className = "delete-site";
+        del.textContent = "×";
+        del.title = "O‘chirish";
+
+        del.addEventListener("click", event => {
+            event.stopPropagation();
+            deleteSite(site.id);
+        });
+
+        item.append(img, info, del);
+
+        item.addEventListener("click", () => {
+            openSite(site);
+        });
+
+        siteList.appendChild(item);
+    });
+}
+
+function addSite(url) {
+    const existing = sites.find(site => site.url === url);
+
+    if (existing) {
+        openSite(existing);
+        showToast("Bu sayt avval saqlangan!");
+        return existing;
+    }
+
+    const site = {
+        id: Date.now().toString(),
+        url: url,
+        name: getSiteName(url),
+        icon: getFavicon(url)
+    };
+
+    sites.unshift(site);
+    saveSites();
+    renderSites();
+
+    return site;
+}
+
+function openSite(site) {
+    currentUrl = site.url;
+    currentId = site.id;
+
+    welcome.style.display = "none";
+    browser.style.display = "flex";
+
+    document.getElementById("pageTitle").textContent = site.name;
+    document.getElementById("currentName").textContent = site.name;
+    document.getElementById("currentIcon").src = site.icon;
+
+    siteFrame.src = site.url;
+
+    renderSites();
+}
+
+function deleteSite(id) {
+    sites = sites.filter(site => site.id !== id);
+
+    if (currentId === id) {
+        closeSite();
+    }
+
+    saveSites();
+    renderSites();
+    showToast("Sayt ro‘yxatdan o‘chirildi");
+}
+
+function closeSite() {
+    currentId = null;
+    currentUrl = "";
+
+    siteFrame.src = "about:blank";
+    browser.style.display = "none";
+    welcome.style.display = "flex";
+
+    document.getElementById("pageTitle").textContent = "Yangi sahifa";
+
+    renderSites();
+}
+
+function newWorkspace() {
+    closeSite();
+    siteInput.value = "";
+    siteInput.focus();
+}
+
+function openExternal() {
+    if (!currentUrl) return;
+
+    window.open(currentUrl, "_blank", "noopener,noreferrer");
+}
+
+document.getElementById("siteForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const url = normalizeUrl(siteInput.value);
+
+    if (!url) {
+        showToast("Iltimos, to‘g‘ri sayt manzilini kiriting!");
+        return;
+    }
+
+    const site = addSite(url);
+
+    openSite(site);
+
+    // YouTube kabi ichki oynada ochilishi cheklangan saytlarni
+    // avtomatik yangi tabda ochamiz.
+    const host = new URL(url).hostname.replace(/^www\./, "");
+
+    if (host === "youtube.com" || host === "youtu.be") {
+        window.open(url, "_blank", "noopener,noreferrer");
+        showToast("YouTube yangi oynada ochildi!");
+    }
+
+    siteInput.value = "";
+});
+
+function toggleTheme() {
+    document.body.classList.toggle("light");
+
+    const isLight = document.body.classList.contains("light");
+
+    localStorage.setItem("mySpaceTheme", isLight ? "light" : "dark");
+
+    document.getElementById("themeBtn").textContent =
+        isLight ? "☾" : "☀";
+}
+
+function showToast(message) {
+    const toast = document.getElementById("toast");
+
+    toast.textContent = message;
+    toast.classList.add("show");
+
+    clearTimeout(window.toastTimer);
+
+    window.toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+    }, 2500);
+}
+
+// Saqlangan saytlarni yuklash
+try {
+    const saved = JSON.parse(localStorage.getItem("mySpaceSites") || "[]");
+
+    if (Array.isArray(saved)) {
+        sites = saved.filter(site =>
+            site &&
+            typeof site.id === "string" &&
+            typeof site.url === "string" &&
+            typeof site.name === "string"
+        );
+    }
+} catch {
+    sites = [];
+}
+
+renderSites();
+
+// Tema sozlamasi
+if (localStorage.getItem("mySpaceTheme") === "light") {
+    document.body.classList.add("light");
+    document.getElementById("themeBtn").textContent = "☾";
+}
+</script>
+
+</body>
+</html>
